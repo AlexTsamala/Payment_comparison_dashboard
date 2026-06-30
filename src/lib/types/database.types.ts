@@ -1,0 +1,163 @@
+/**
+ * Typed Supabase schema.
+ *
+ * Hand-authored to mirror the SQL in `supabase/migrations/*` (kept in sync
+ * manually; equivalent to the output of `supabase gen types typescript`).
+ * RPC function signatures are added under `Functions` as they are introduced.
+ */
+
+export type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: Json | undefined }
+  | Json[];
+
+export type ContractStatus = "active" | "paused" | "ended";
+export type MatchMethod = "inn_exact" | "manual";
+export type TransactionStatus = "matched" | "unmatched" | "ignored";
+
+export type Database = {
+  public: {
+    Tables: {
+      companies: {
+        Row: {
+          id: string;
+          name: string;
+          tax_id: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          name: string;
+          tax_id: string;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          name?: string;
+          tax_id?: string;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
+      contracts: {
+        Row: {
+          id: string;
+          company_id: string;
+          monthly_amount: number;
+          status: ContractStatus;
+          start_date: string;
+          end_date: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          company_id: string;
+          monthly_amount: number;
+          status: ContractStatus;
+          start_date: string;
+          end_date?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          company_id?: string;
+          monthly_amount?: number;
+          status?: ContractStatus;
+          start_date?: string;
+          end_date?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "contracts_company_id_fkey";
+            columns: ["company_id"];
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      bank_transactions: {
+        Row: {
+          id: string;
+          doc_key: string;
+          entry_date: string;
+          amount: number;
+          currency: string;
+          sender_name: string | null;
+          sender_inn: string | null;
+          sender_account: string | null;
+          purpose: string | null;
+          matched_company_id: string | null;
+          match_method: MatchMethod | null;
+          match_confidence: number | null;
+          status: TransactionStatus;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          doc_key: string;
+          entry_date: string;
+          amount: number;
+          currency?: string;
+          sender_name?: string | null;
+          sender_inn?: string | null;
+          sender_account?: string | null;
+          purpose?: string | null;
+          matched_company_id?: string | null;
+          match_method?: MatchMethod | null;
+          match_confidence?: number | null;
+          status?: TransactionStatus;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          doc_key?: string;
+          entry_date?: string;
+          amount?: number;
+          currency?: string;
+          sender_name?: string | null;
+          sender_inn?: string | null;
+          sender_account?: string | null;
+          purpose?: string | null;
+          matched_company_id?: string | null;
+          match_method?: MatchMethod | null;
+          match_confidence?: number | null;
+          status?: TransactionStatus;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "bank_transactions_matched_company_id_fkey";
+            columns: ["matched_company_id"];
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+    };
+    Views: Record<never, never>;
+    Functions: Record<never, never>;
+    Enums: Record<never, never>;
+    CompositeTypes: Record<never, never>;
+  };
+};
+
+/** Convenience row-type helpers. */
+type PublicSchema = Database["public"];
+
+export type Tables<T extends keyof PublicSchema["Tables"]> =
+  PublicSchema["Tables"][T]["Row"];
+export type TablesInsert<T extends keyof PublicSchema["Tables"]> =
+  PublicSchema["Tables"][T]["Insert"];
+export type TablesUpdate<T extends keyof PublicSchema["Tables"]> =
+  PublicSchema["Tables"][T]["Update"];
+
+export type Company = Tables<"companies">;
+export type Contract = Tables<"contracts">;
+export type BankTransaction = Tables<"bank_transactions">;
