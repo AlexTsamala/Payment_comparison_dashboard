@@ -142,7 +142,40 @@ export type Database = {
       };
     };
     Views: Record<never, never>;
-    Functions: Record<never, never>;
+    Functions: {
+      match_transactions_by_inn: {
+        Args: Record<string, never>;
+        Returns: number;
+      };
+      get_monthly_stats: {
+        Args: { p_month: string | null };
+        Returns: {
+          total_count: number;
+          total_amount: number;
+          matched_count: number;
+          matched_amount: number;
+          unmatched_count: number;
+          unmatched_amount: number;
+          ignored_count: number;
+          ignored_amount: number;
+          match_rate: number;
+        }[];
+      };
+      get_monthly_reconciliation: {
+        Args: { p_month: string };
+        Returns: {
+          company_id: string;
+          company_name: string;
+          tax_id: string;
+          expected: number;
+          actual: number;
+          difference: number;
+          matched_tx_count: number;
+          status: string;
+          has_paused_or_ended_this_month: boolean;
+        }[];
+      };
+    };
     Enums: Record<never, never>;
     CompositeTypes: Record<never, never>;
   };

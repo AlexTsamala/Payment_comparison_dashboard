@@ -1,8 +1,3 @@
--- ================================================
--- Payment Reconciliation Dashboard — 89 bank transactions (all unmatched)
--- Run AFTER 0001_schema.sql. April (19) + May (17) + June (53).
--- ================================================
-
 INSERT INTO bank_transactions (doc_key, entry_date, amount, currency, sender_name, sender_inn, sender_account, purpose, status) VALUES
   ('BOG-2026-04-001', '2026-04-03', 1500.00, 'GEL', 'შპს დელტა გრუპი', '404871234', 'GE29BG0000000524671893', 'მომსახურების საფასური, აპრილი 2026', 'unmatched'),
   ('BOG-2026-04-002', '2026-04-04', 2200.00, 'GEL', 'შპს აწყობა ინჟინერინგი', '405129876', 'GE61BG0000000738291054', 'სატრანსპორტო მომსახურება, აპრილი 2026', 'unmatched'),

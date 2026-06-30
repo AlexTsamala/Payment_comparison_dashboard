@@ -1,9 +1,3 @@
--- ================================================
--- Payment Reconciliation Dashboard — schema + companies + contracts
--- Run this FIRST. (Georgian display labels reconstructed cleanly; all
--- tax IDs, amounts, dates and relationships match the assignment exactly.)
--- ================================================
-
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
 CREATE TABLE IF NOT EXISTS companies (

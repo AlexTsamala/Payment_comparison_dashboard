@@ -1,10 +1,3 @@
--- ================================================
--- Row Level Security — lock all tables to authenticated users.
--- The dashboard is a single-tenant internal tool: any signed-in user may read
--- everything; transactions also need UPDATE (auto-matching + manual assignment).
--- The anon/publishable key without a session has NO policy => no access.
--- ================================================
-
 ALTER TABLE companies ENABLE ROW LEVEL SECURITY;
 ALTER TABLE contracts ENABLE ROW LEVEL SECURITY;
 ALTER TABLE bank_transactions ENABLE ROW LEVEL SECURITY;
