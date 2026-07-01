@@ -1,13 +1,26 @@
+import { Dashboard } from "@/components/dashboard/dashboard";
+import { SignOutButton } from "@/components/auth/sign-out-button";
+
 export default function HomePage() {
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-2xl flex-col items-center justify-center gap-4 px-6 text-center">
-      <h1 className="text-2xl font-semibold tracking-tight">
-        Payment Reconciliation Dashboard
-      </h1>
-      <p className="text-muted-foreground text-sm">
-        Project scaffold. The dashboard, matching, and reconciliation views are
-        built up over the following commits.
-      </p>
-    </main>
+    <div className="flex min-h-screen flex-col">
+      <header className="border-b">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-4">
+          <div>
+            <h1 className="text-lg font-semibold tracking-tight">
+              Payment Reconciliation
+            </h1>
+            <p className="text-muted-foreground text-sm">
+              Match bank transfers to companies and contracts
+            </p>
+          </div>
+          <SignOutButton />
+        </div>
+      </header>
+
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
+        <Dashboard />
+      </main>
+    </div>
   );
 }
