@@ -7,6 +7,8 @@ import { MonthSelector } from "@/components/dashboard/month-selector";
 import { StatsCards } from "@/components/dashboard/stats-cards";
 import { FilterBar } from "@/components/dashboard/filter-bar";
 import { TransactionsTable } from "@/components/dashboard/transactions-table";
+import { ReconciliationTable } from "@/components/dashboard/reconciliation-table";
+import { formatMonthLabel } from "@/lib/utils/date";
 import type {
   TransactionFilters,
   TransactionStatusFilter,
@@ -61,6 +63,24 @@ export function Dashboard() {
       </div>
 
       <StatsCards month={activeMonth} />
+
+      <section className="flex flex-col gap-3">
+        <h2 className="text-base font-semibold">Expected vs actual</h2>
+        {activeMonth === "all" ? (
+          <p className="text-muted-foreground rounded-lg border border-dashed p-6 text-center text-sm">
+            Select a specific month to compare expected contract amounts against
+            what was actually received.
+          </p>
+        ) : (
+          <>
+            <p className="text-muted-foreground text-sm">
+              {formatMonthLabel(activeMonth)} — expected amounts reflect
+              contracts active during the month.
+            </p>
+            <ReconciliationTable month={activeMonth} />
+          </>
+        )}
+      </section>
 
       <section className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
