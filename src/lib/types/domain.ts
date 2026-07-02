@@ -7,6 +7,10 @@ import type {
 /** Minimal company shape embedded alongside a matched transaction. */
 export type MatchedCompany = Pick<Company, "id" | "name" | "tax_id">;
 
+/** A company ranked by name similarity (fuzzy suggestion for manual assign). */
+export type CompanySuggestion =
+  Database["public"]["Functions"]["suggest_companies"]["Returns"][number];
+
 /** A transaction with its matched company (null when unmatched). */
 export type TransactionWithCompany = BankTransaction & {
   matched_company: MatchedCompany | null;

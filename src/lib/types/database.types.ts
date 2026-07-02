@@ -175,6 +175,15 @@ export type Database = {
           has_paused_or_ended_this_month: boolean;
         }[];
       };
+      suggest_companies: {
+        Args: { p_query: string; p_limit?: number };
+        Returns: {
+          id: string;
+          name: string;
+          tax_id: string;
+          similarity: number;
+        }[];
+      };
     };
     Enums: Record<never, never>;
     CompositeTypes: Record<never, never>;

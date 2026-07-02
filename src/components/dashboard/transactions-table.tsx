@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/table";
 import { Skeleton } from "@/components/ui/skeleton";
 import { StatusBadge } from "@/components/dashboard/status-badge";
+import { TransactionRowActions } from "@/components/dashboard/transaction-row-actions";
 import { useTransactions } from "@/lib/query/hooks/use-transactions";
 import type { TransactionFilters } from "@/lib/schemas/filters";
 import { formatCurrency, formatDate } from "@/lib/utils/format";
@@ -54,7 +55,7 @@ function SortHeader({
   );
 }
 
-const COLS = 7;
+const COLS = 8;
 
 export function TransactionsTable({ filters, onToggleSort }: Props) {
   const { data, isLoading, isError, error, isFetching } =
@@ -87,6 +88,7 @@ export function TransactionsTable({ filters, onToggleSort }: Props) {
             <TableHead>Status</TableHead>
             <TableHead>Matched company</TableHead>
             <TableHead>Purpose</TableHead>
+            <TableHead className="text-right">Actions</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -149,6 +151,9 @@ export function TransactionsTable({ filters, onToggleSort }: Props) {
                   title={tx.purpose ?? ""}
                 >
                   {tx.purpose ?? "—"}
+                </TableCell>
+                <TableCell className="text-right">
+                  <TransactionRowActions transaction={tx} />
                 </TableCell>
               </TableRow>
             ))
