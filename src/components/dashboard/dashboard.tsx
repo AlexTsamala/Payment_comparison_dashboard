@@ -8,6 +8,7 @@ import { StatsCards } from "@/components/dashboard/stats-cards";
 import { FilterBar } from "@/components/dashboard/filter-bar";
 import { TransactionsTable } from "@/components/dashboard/transactions-table";
 import { ReconciliationTable } from "@/components/dashboard/reconciliation-table";
+import { RunMatchingButton } from "@/components/dashboard/run-matching-button";
 import { formatMonthLabel } from "@/lib/utils/date";
 import type {
   TransactionFilters,
@@ -60,6 +61,7 @@ export function Dashboard() {
           onChange={setSelected}
           loading={monthsLoading}
         />
+        <RunMatchingButton />
       </div>
 
       <StatsCards month={activeMonth} />
