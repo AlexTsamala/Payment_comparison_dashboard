@@ -57,7 +57,7 @@ export function AssignCompanyDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Assign company</DialogTitle>
+          <DialogTitle>მიანიჭეთ კომპანიას</DialogTitle>
           <DialogDescription>
             {transaction.sender_name ?? "Unknown sender"} · INN{" "}
             {transaction.sender_inn ?? "—"}
@@ -105,7 +105,12 @@ export function AssignCompanyDialog({
             onValueChange={(next) => setCompanyId(next ?? "")}
           >
             <SelectTrigger>
-              <SelectValue placeholder="Select a company" />
+              <SelectValue placeholder="Select a company">
+                {(value) => {
+                  const company = companies?.find((c) => c.id === value);
+                  return company ? `${company.name} · ${company.tax_id}` : null;
+                }}
+              </SelectValue>
             </SelectTrigger>
             <SelectContent>
               {companies?.map((c) => (
