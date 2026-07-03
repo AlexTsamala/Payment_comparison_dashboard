@@ -6,27 +6,27 @@ const STYLES: Record<
   { label: string; className: string }
 > = {
   paid: {
-    label: "Paid",
+    label: "გადახდილი",
     className:
       "border-transparent bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300",
   },
   overpaid: {
-    label: "Overpaid",
+    label: "ზედმეტად გადახდილი",
     className:
       "border-transparent bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300",
   },
   underpaid: {
-    label: "Underpaid",
+    label: "ნაკლებად გადახდილი",
     className:
       "border-transparent bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300",
   },
   missing: {
-    label: "Missing",
+    label: "გადაუხდელი",
     className:
       "border-transparent bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-300",
   },
   unexpected: {
-    label: "Unexpected",
+    label: "მოულოდნელი",
     className:
       "border-transparent bg-violet-100 text-violet-800 dark:bg-violet-950 dark:text-violet-300",
   },

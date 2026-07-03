@@ -57,7 +57,7 @@ export default function LoginPage() {
     }
     // When email confirmation is enabled, no session is returned yet.
     if (!data.session) {
-      setInfo("Account created. Check your email to confirm, then sign in.");
+      setInfo("ანგარიში შეიქმნა. დაადასტურეთ ელ. ფოსტა და შემდეგ შედით.");
       setMode("sign-in");
       setLoading(false);
       return;
@@ -70,17 +70,17 @@ export default function LoginPage() {
     <main className="flex min-h-screen items-center justify-center px-4">
       <Card className="w-full max-w-sm">
         <CardHeader>
-          <CardTitle>Payment Reconciliation</CardTitle>
+          <CardTitle>გადახდების შედარება</CardTitle>
           <CardDescription>
             {mode === "sign-in"
-              ? "Sign in to access the dashboard."
-              : "Create an account to get started."}
+              ? "შედით სისტემაში დაფაზე წვდომისთვის."
+              : "დასაწყებად შექმენით ანგარიში."}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <div className="flex flex-col gap-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email">იმეილი</Label>
               <Input
                 id="email"
                 type="email"
@@ -92,7 +92,7 @@ export default function LoginPage() {
               />
             </div>
             <div className="flex flex-col gap-2">
-              <Label htmlFor="password">Password</Label>
+              <Label htmlFor="password">პასვორდი</Label>
               <Input
                 id="password"
                 type="password"
@@ -120,10 +120,10 @@ export default function LoginPage() {
 
             <Button type="submit" disabled={loading} className="w-full">
               {loading
-                ? "Please wait…"
+                ? "გთხოვთ დაელოდოთ…"
                 : mode === "sign-in"
-                  ? "Sign in"
-                  : "Create account"}
+                  ? "შესვლა"
+                  : "ანგარიშის შექმნა"}
             </Button>
           </form>
 
@@ -138,8 +138,8 @@ export default function LoginPage() {
               }}
             >
               {mode === "sign-in"
-                ? "Need an account? Create one"
-                : "Already have an account? Sign in"}
+                ? "არ გაქვთ ანგარიში? შექმენით"
+                : "უკვე გაქვთ ანგარიში? შედით"}
             </button>
           </div>
         </CardContent>

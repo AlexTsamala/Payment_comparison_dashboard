@@ -1,6 +1,6 @@
 /** Format an amount as a currency string (defaults to Georgian Lari). */
 export function formatCurrency(amount: number, currency = "GEL"): string {
-  return new Intl.NumberFormat("en-US", {
+  return new Intl.NumberFormat("ka-GE", {
     style: "currency",
     currency,
     maximumFractionDigits: 2,
@@ -15,7 +15,7 @@ export function formatPercent(ratio: number): string {
 /** Format an ISO date (`YYYY-MM-DD`) as a short readable date. */
 export function formatDate(date: string): string {
   const [y, m, d] = date.split("-").map(Number);
-  return new Intl.DateTimeFormat("en-GB", {
+  return new Intl.DateTimeFormat("ka-GE", {
     day: "2-digit",
     month: "short",
     year: "numeric",

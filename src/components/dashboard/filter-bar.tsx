@@ -20,10 +20,10 @@ type Props = {
 };
 
 const STATUS_OPTIONS: { value: TransactionStatusFilter; label: string }[] = [
-  { value: "all", label: "All statuses" },
-  { value: "matched", label: "Matched" },
-  { value: "unmatched", label: "Unmatched" },
-  { value: "ignored", label: "Ignored" },
+  { value: "all", label: "ყველა სტატუსი" },
+  { value: "matched", label: "დაკავშირებული" },
+  { value: "unmatched", label: "დაუკავშირებელი" },
+  { value: "ignored", label: "იგნორირებული" },
 ];
 
 export function FilterBar({
@@ -40,7 +40,7 @@ export function FilterBar({
           onStatusChange((next ?? "all") as TransactionStatusFilter)
         }
       >
-        <SelectTrigger className="w-40" aria-label="Filter by status">
+        <SelectTrigger className="w-40" aria-label="ფილტრი სტატუსით">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -57,9 +57,9 @@ export function FilterBar({
         <Input
           value={search}
           onChange={(e) => onSearchChange(e.target.value)}
-          placeholder="Search sender, INN, purpose…"
+          placeholder="ძებნა: გამგზავნი, ს/კ, დანიშნულება…"
           className="pl-8"
-          aria-label="Search transactions"
+          aria-label="ტრანზაქციების ძებნა"
         />
       </div>
     </div>

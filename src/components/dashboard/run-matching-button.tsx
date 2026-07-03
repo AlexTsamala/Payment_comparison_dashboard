@@ -11,7 +11,7 @@ export function RunMatchingButton() {
   return (
     <Button onClick={() => mutate()} disabled={isPending}>
       <Sparkles className="size-4" />
-      {isPending ? "Matching…" : "Run matching"}
+      {isPending ? "მიმდინარეობს…" : "დაკავშირების გაშვება"}
     </Button>
   );
 }

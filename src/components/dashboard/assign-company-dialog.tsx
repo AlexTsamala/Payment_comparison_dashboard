@@ -59,17 +59,17 @@ export function AssignCompanyDialog({
         <DialogHeader>
           <DialogTitle>მიანიჭეთ კომპანიას</DialogTitle>
           <DialogDescription>
-            {transaction.sender_name ?? "Unknown sender"} · INN{" "}
+            {transaction.sender_name ?? "უცნობი გამგზავნი"} · ს/კ{" "}
             {transaction.sender_inn ?? "—"}
           </DialogDescription>
         </DialogHeader>
 
         <div className="flex flex-col gap-2">
           <p className="text-muted-foreground text-xs font-medium">
-            Suggestions (by name similarity)
+            შემოთავაზებები (სახელის მსგავსებით)
           </p>
           {suggestionsLoading ? (
-            <p className="text-muted-foreground text-sm">Finding matches…</p>
+            <p className="text-muted-foreground text-sm">ძებნა…</p>
           ) : suggestions && suggestions.length > 0 ? (
             <div className="flex flex-col gap-1">
               {suggestions.map((s) => (
@@ -91,21 +91,21 @@ export function AssignCompanyDialog({
             </div>
           ) : (
             <p className="text-muted-foreground text-sm">
-              No close name matches.
+              მსგავსი სახელი ვერ მოიძებნა.
             </p>
           )}
         </div>
 
         <div className="flex flex-col gap-2">
           <p className="text-muted-foreground text-xs font-medium">
-            All companies
+            ყველა კომპანია
           </p>
           <Select
             value={companyId}
             onValueChange={(next) => setCompanyId(next ?? "")}
           >
             <SelectTrigger>
-              <SelectValue placeholder="Select a company">
+              <SelectValue placeholder="აირჩიეთ კომპანია">
                 {(value) => {
                   const company = companies?.find((c) => c.id === value);
                   return company ? `${company.name} · ${company.tax_id}` : null;
@@ -128,10 +128,10 @@ export function AssignCompanyDialog({
             onClick={() => onOpenChange(false)}
             disabled={isPending}
           >
-            Cancel
+            გაუქმება
           </Button>
           <Button onClick={assign} disabled={!companyId || isPending}>
-            {isPending ? "Assigning…" : "Assign"}
+            {isPending ? "მიმდინარეობს…" : "მინიჭება"}
           </Button>
         </DialogFooter>
       </DialogContent>

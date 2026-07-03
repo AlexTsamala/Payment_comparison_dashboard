@@ -69,10 +69,12 @@ export function useUpdateTransaction() {
       context?.snapshots.forEach(([key, list]) =>
         queryClient.setQueryData(key, list),
       );
-      toast.error(error instanceof Error ? error.message : "Update failed.");
+      toast.error(
+        error instanceof Error ? error.message : "განახლება ვერ მოხერხდა.",
+      );
     },
 
-    onSuccess: () => toast.success("Transaction updated."),
+    onSuccess: () => toast.success("ტრანზაქცია განახლდა."),
 
     onSettled: () => {
       void queryClient.invalidateQueries({ queryKey: queryKeys.all });

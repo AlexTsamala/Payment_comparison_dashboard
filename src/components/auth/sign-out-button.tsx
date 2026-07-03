@@ -27,7 +27,7 @@ export function SignOutButton() {
       disabled={loading}
     >
       <LogOut className="size-4" />
-      {loading ? "Signing out…" : "Sign out"}
+      {loading ? "გამოსვლა…" : "გასვლა"}
     </Button>
   );
 }

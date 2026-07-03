@@ -15,9 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Payment Reconciliation Dashboard",
+  title: "გადახდების შედარების დეშბორდი",
   description:
-    "Reconcile incoming bank transactions against company contracts — auto-match by tax ID, track expected vs actual, month by month.",
+    "ვადარებთ შემომავალ საბანკო ტრანზაქციებს კომპანიის ხელშეკრულებებს.ვუზრუნველყოფთ ავტომატურ შეჯერებას საგადასახადო საიდენტიფიკაციო ნომრის მიხედვით და თვიურ ჭრილში ვაკონტროლებთ მოსალოდნელი და ფაქტობრივ მაჩვენებლებს",
 };
 
 export default function RootLayout({
@@ -27,7 +27,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="ka"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">

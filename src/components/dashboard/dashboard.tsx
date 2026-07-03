@@ -21,8 +21,6 @@ type SortField = TransactionFilters["sortBy"];
 export function Dashboard() {
   const { data: months, isLoading: monthsLoading } = useAvailableMonths();
 
-  // `null` = no explicit choice yet -> fall back to the latest month (derived
-  // during render, no effect needed).
   const [selected, setSelected] = useState<string | null>(null);
   const latestMonth =
     months && months.length > 0 ? months[months.length - 1] : "all";
@@ -69,21 +67,21 @@ export function Dashboard() {
 
       <section className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-base font-semibold">Expected vs actual</h2>
+          <h2 className="text-base font-semibold">მოსალოდნელი და ფაქტობრივი</h2>
           {activeMonth !== "all" ? (
             <ExportCsvButton month={activeMonth} />
           ) : null}
         </div>
         {activeMonth === "all" ? (
           <p className="text-muted-foreground rounded-lg border border-dashed p-6 text-center text-sm">
-            Select a specific month to compare expected contract amounts against
-            what was actually received.
+            აირჩიეთ კონკრეტული თვე, რომ შეადაროთ კონტრაქტით მოსალოდნელი და
+            ფაქტობრივად მიღებული თანხები.
           </p>
         ) : (
           <>
             <p className="text-muted-foreground text-sm">
-              {formatMonthLabel(activeMonth)} — expected amounts reflect
-              contracts active during the month.
+              {formatMonthLabel(activeMonth)} — მოსალოდნელი თანხები ასახავს თვის
+              განმავლობაში აქტიურ კონტრაქტებს.
             </p>
             <ReconciliationTable month={activeMonth} />
           </>
@@ -92,7 +90,7 @@ export function Dashboard() {
 
       <section className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-base font-semibold">Transactions</h2>
+          <h2 className="text-base font-semibold">ტრანზაქციები</h2>
           <FilterBar
             status={status}
             onStatusChange={setStatus}

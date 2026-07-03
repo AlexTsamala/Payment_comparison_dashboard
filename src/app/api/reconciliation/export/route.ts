@@ -19,14 +19,14 @@ export async function GET(request: NextRequest) {
     const rows = await getMonthlyReconciliation(month);
     const csv = toCsv(
       [
-        "Company",
-        "Tax ID",
-        "Expected",
-        "Actual",
-        "Difference",
-        "Matched transactions",
-        "Status",
-        "Contract paused/ended this month",
+        "კომპანია",
+        "ს/კ",
+        "მოსალოდნელი",
+        "ფაქტობრივი",
+        "სხვაობა",
+        "დაკავშირებული ტრანზაქციები",
+        "სტატუსი",
+        "კონტრაქტი შეჩერდა/დასრულდა ამ თვეში",
       ],
       rows.map((r) => [
         r.company_name,

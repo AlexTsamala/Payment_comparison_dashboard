@@ -8,10 +8,10 @@ export default function HomePage() {
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-4">
           <div>
             <h1 className="text-lg font-semibold tracking-tight">
-              Payment Reconciliation
+              გადახდების შედარების დეშბორდი
             </h1>
             <p className="text-muted-foreground text-sm">
-              Match bank transfers to companies and contracts
+              საბანკო გადარიცხვების დაკავშირება კომპანიებთან და ხელშეკრულებებთან
             </p>
           </div>
           <SignOutButton />

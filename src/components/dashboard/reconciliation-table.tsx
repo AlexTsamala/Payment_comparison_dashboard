@@ -40,11 +40,11 @@ export function ReconciliationTable({ month }: { month: string }) {
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>Company</TableHead>
-            <TableHead className="text-right">Expected</TableHead>
-            <TableHead className="text-right">Actual</TableHead>
-            <TableHead className="text-right">Difference</TableHead>
-            <TableHead>Status</TableHead>
+            <TableHead>კომპანია</TableHead>
+            <TableHead className="text-right">მოსალოდნელი</TableHead>
+            <TableHead className="text-right">ფაქტობრივი</TableHead>
+            <TableHead className="text-right">სხვაობა</TableHead>
+            <TableHead>სტატუსი</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -54,7 +54,7 @@ export function ReconciliationTable({ month }: { month: string }) {
                 colSpan={COLS}
                 className="text-destructive py-8 text-center"
               >
-                Failed to load reconciliation: {error.message}
+                შედარების ჩატვირთვა ვერ მოხერხდა: {error.message}
               </TableCell>
             </TableRow>
           ) : isLoading ? (
@@ -73,7 +73,7 @@ export function ReconciliationTable({ month }: { month: string }) {
                 colSpan={COLS}
                 className="text-muted-foreground py-8 text-center"
               >
-                No expected or actual payments for this month.
+                ამ თვისთვის მოსალოდნელი ან ფაქტობრივი გადახდები არ არის.
               </TableCell>
             </TableRow>
           ) : (
@@ -83,7 +83,7 @@ export function ReconciliationTable({ month }: { month: string }) {
                   <div className="font-medium">{row.company_name}</div>
                   {row.has_paused_or_ended_this_month ? (
                     <div className="text-muted-foreground text-xs">
-                      contract paused/ended this month
+                      კონტრაქტი შეჩერდა/დასრულდა ამ თვეში
                     </div>
                   ) : null}
                 </TableCell>

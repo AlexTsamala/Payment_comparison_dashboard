@@ -68,27 +68,27 @@ export function TransactionsTable({ filters, onToggleSort }: Props) {
           <TableRow>
             <TableHead>
               <SortHeader
-                label="Date"
+                label="თარიღი"
                 field="entry_date"
                 filters={filters}
                 onToggleSort={onToggleSort}
               />
             </TableHead>
-            <TableHead>Sender</TableHead>
-            <TableHead>INN</TableHead>
+            <TableHead>გამგზავნი</TableHead>
+            <TableHead>ს/კ</TableHead>
             <TableHead className="text-right">
               <SortHeader
-                label="Amount"
+                label="თანხა"
                 field="amount"
                 filters={filters}
                 onToggleSort={onToggleSort}
                 className="justify-end"
               />
             </TableHead>
-            <TableHead>Status</TableHead>
-            <TableHead>Matched company</TableHead>
-            <TableHead>Purpose</TableHead>
-            <TableHead className="text-right">Actions</TableHead>
+            <TableHead>სტატუსი</TableHead>
+            <TableHead>დაკავშირებული კომპანია</TableHead>
+            <TableHead>დანიშნულება</TableHead>
+            <TableHead className="text-right">მოქმედებები</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -98,7 +98,7 @@ export function TransactionsTable({ filters, onToggleSort }: Props) {
                 colSpan={COLS}
                 className="text-destructive py-8 text-center"
               >
-                Failed to load transactions: {error.message}
+                ტრანზაქციების ჩატვირთვა ვერ მოხერხდა: {error.message}
               </TableCell>
             </TableRow>
           ) : isLoading ? (
@@ -117,7 +117,7 @@ export function TransactionsTable({ filters, onToggleSort }: Props) {
                 colSpan={COLS}
                 className="text-muted-foreground py-8 text-center"
               >
-                No transactions match these filters.
+                ამ ფილტრებით ტრანზაქცია ვერ მოიძებნა.
               </TableCell>
             </TableRow>
           ) : (

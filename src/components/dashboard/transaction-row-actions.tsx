@@ -27,26 +27,26 @@ export function TransactionRowActions({
       <DropdownMenu>
         <DropdownMenuTrigger
           className="hover:bg-accent inline-flex size-8 items-center justify-center rounded-md"
-          aria-label="Row actions"
+          aria-label="მოქმედებები"
         >
           <MoreHorizontal className="size-4" />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuItem onClick={() => setDialogOpen(true)}>
-            {status === "matched" ? "Reassign company" : "Assign company"}
+            {status === "matched" ? "ხელახლა მინიჭება" : "კომპანიის მინიჭება"}
           </DropdownMenuItem>
           {status !== "ignored" ? (
             <DropdownMenuItem
               onClick={() => mutate({ id, input: { action: "ignore" } })}
             >
-              Ignore
+              იგნორირება
             </DropdownMenuItem>
           ) : null}
           {status !== "unmatched" ? (
             <DropdownMenuItem
               onClick={() => mutate({ id, input: { action: "unmatch" } })}
             >
-              {status === "ignored" ? "Restore (unmatch)" : "Unmatch"}
+              {status === "ignored" ? "აღდგენა" : "კავშირის გაუქმება"}
             </DropdownMenuItem>
           ) : null}
         </DropdownMenuContent>

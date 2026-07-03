@@ -14,14 +14,16 @@ export function useRunMatching() {
     onSuccess: ({ matched }) => {
       toast.success(
         matched > 0
-          ? `Matched ${matched} transaction${matched === 1 ? "" : "s"}.`
-          : "No new matches found.",
+          ? `დაკავშირდა ${matched} ტრანზაქცია.`
+          : "ახალი დაკავშირება ვერ მოიძებნა.",
       );
       // Single root invalidation refreshes transactions, stats, and report.
       void queryClient.invalidateQueries({ queryKey: queryKeys.all });
     },
     onError: (error) => {
-      toast.error(error instanceof Error ? error.message : "Matching failed.");
+      toast.error(
+        error instanceof Error ? error.message : "დაკავშირება ვერ მოხერხდა.",
+      );
     },
   });
 }

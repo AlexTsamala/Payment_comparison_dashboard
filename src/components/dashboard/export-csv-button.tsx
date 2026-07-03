@@ -11,7 +11,7 @@ export function ExportCsvButton({ month }: { month: string }) {
       className={buttonVariants({ variant: "outline", size: "sm" })}
     >
       <Download className="size-4" />
-      Export CSV
+      CSV ექსპორტი
     </a>
   );
 }

@@ -35,7 +35,7 @@ export function StatsCards({ month }: { month: string }) {
   if (isError) {
     return (
       <p className="text-destructive text-sm" role="alert">
-        Failed to load stats: {error.message}
+        სტატისტიკის ჩატვირთვა ვერ მოხერხდა: {error.message}
       </p>
     );
   }
@@ -53,27 +53,27 @@ export function StatsCards({ month }: { month: string }) {
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       <StatCard
-        label="Total transactions"
+        label="სულ ტრანზაქცია"
         primary={String(data.total_count)}
         secondary={formatCurrency(data.total_amount)}
       />
       <StatCard
-        label="Matched"
+        label="დაკავშირებული"
         primary={String(data.matched_count)}
         secondary={formatCurrency(data.matched_amount)}
       />
       <StatCard
-        label="Unmatched"
+        label="დაუკავშირებელი"
         primary={String(data.unmatched_count)}
         secondary={formatCurrency(data.unmatched_amount)}
       />
       <StatCard
-        label="Match rate"
+        label="დაკავშირების მაჩვენებელი"
         primary={formatPercent(data.match_rate)}
         secondary={
           data.ignored_count > 0
-            ? `${data.ignored_count} ignored`
-            : "matched / (matched + unmatched)"
+            ? `${data.ignored_count} იგნორირებული`
+            : "დაკავშ. / (დაკავშ. + დაუკავშ.)"
         }
       />
     </div>
