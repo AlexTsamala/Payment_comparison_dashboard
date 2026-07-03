@@ -23,7 +23,9 @@ export function MonthSelector({ value, months, onChange, loading }: Props) {
   return (
     <Select value={value} onValueChange={(next) => onChange(next ?? "all")}>
       <SelectTrigger className="w-44" aria-label="აირჩიეთ თვე">
-        <SelectValue placeholder="აირჩიეთ თვე" />
+        <SelectValue placeholder="აირჩიეთ თვე">
+          {(value) => (value === "all" ? "ყველა თვე" : formatMonthLabel(value))}
+        </SelectValue>
       </SelectTrigger>
       <SelectContent>
         <SelectItem value="all">ყველა თვე</SelectItem>

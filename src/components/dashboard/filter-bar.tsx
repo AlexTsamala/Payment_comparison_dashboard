@@ -41,7 +41,11 @@ export function FilterBar({
         }
       >
         <SelectTrigger className="w-40" aria-label="ფილტრი სტატუსით">
-          <SelectValue />
+          <SelectValue>
+            {(value) =>
+              STATUS_OPTIONS.find((o) => o.value === value)?.label ?? ""
+            }
+          </SelectValue>
         </SelectTrigger>
         <SelectContent>
           {STATUS_OPTIONS.map((o) => (
