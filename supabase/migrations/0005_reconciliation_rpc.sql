@@ -1,11 +1,3 @@
--- ================================================
--- Reporting RPCs: monthly stats + expected-vs-actual reconciliation.
--- p_month is any date within the target month. Pass NULL to get_monthly_stats
--- for an all-time view. "Active in month" uses a date-overlap rule (not the
--- status enum) so a contract paused mid-month still counts for that month.
--- ================================================
-
--- ---- Monthly stats --------------------------------------------------------
 DROP FUNCTION IF EXISTS get_monthly_stats(date);
 
 CREATE OR REPLACE FUNCTION get_monthly_stats(p_month date)

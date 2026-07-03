@@ -1,9 +1,3 @@
--- ================================================
--- Fuzzy company suggestions for manual assignment (bonus).
--- Uses pg_trgm to rank companies by name similarity to a query string
--- (e.g. an unmatched transaction's sender_name).
--- ================================================
-
 CREATE EXTENSION IF NOT EXISTS pg_trgm;
 
 CREATE INDEX IF NOT EXISTS idx_companies_name_trgm

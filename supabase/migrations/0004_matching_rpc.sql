@@ -1,8 +1,3 @@
--- ================================================
--- Auto-matching RPC: match unmatched transactions to companies by exact INN.
--- Single set-based UPDATE (efficient, idempotent, only touches 'unmatched').
--- ================================================
-
 DROP FUNCTION IF EXISTS match_transactions_by_inn();
 
 CREATE OR REPLACE FUNCTION match_transactions_by_inn()
