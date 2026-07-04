@@ -18,6 +18,7 @@ export async function GET(request: NextRequest) {
       search: sp.get("search") ?? undefined,
       sortBy: sp.get("sortBy") ?? undefined,
       sortDir: sp.get("sortDir") ?? undefined,
+      page: sp.get("page") ?? undefined,
     });
 
     return json(await getTransactions(filters));
