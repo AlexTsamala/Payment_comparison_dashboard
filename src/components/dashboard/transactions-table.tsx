@@ -105,7 +105,9 @@ export function TransactionsTable({
               <TableHead>სტატუსი</TableHead>
               <TableHead>დაკავშირებული კომპანია</TableHead>
               <TableHead>დანიშნულება</TableHead>
-              <TableHead className="text-right">მოქმედებები</TableHead>
+              <TableHead className="bg-background sticky right-0 z-10 border-l text-right">
+                მოქმედებები
+              </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -172,7 +174,7 @@ export function TransactionsTable({
                   >
                     {tx.purpose ?? "—"}
                   </TableCell>
-                  <TableCell className="text-right">
+                  <TableCell className="bg-background sticky right-0 z-10 border-l text-right">
                     <TransactionRowActions transaction={tx} />
                   </TableCell>
                 </TableRow>
