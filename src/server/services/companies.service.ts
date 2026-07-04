@@ -3,7 +3,6 @@ import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import type { CompanySuggestion, MatchedCompany } from "@/lib/types/domain";
 
-/** All companies (id, name, tax_id), ordered by name — for assignment UIs. */
 export async function listCompanies(): Promise<MatchedCompany[]> {
   const supabase = await createClient();
 
@@ -16,7 +15,6 @@ export async function listCompanies(): Promise<MatchedCompany[]> {
   return data ?? [];
 }
 
-/** Fuzzy company suggestions ranked by name similarity to `query` (pg_trgm). */
 export async function suggestCompanies(
   query: string,
 ): Promise<CompanySuggestion[]> {

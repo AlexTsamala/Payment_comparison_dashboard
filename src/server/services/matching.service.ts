@@ -2,7 +2,6 @@ import "server-only";
 
 import { createClient } from "@/lib/supabase/server";
 
-/** Run INN auto-matching; returns the number of transactions newly matched. */
 export async function runMatching(): Promise<number> {
   const supabase = await createClient();
 

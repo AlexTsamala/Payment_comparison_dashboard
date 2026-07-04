@@ -16,7 +16,6 @@ const EMPTY_STATS: MonthlyStats = {
   match_rate: 0,
 };
 
-/** Reconciliation stats for a month (`YYYY-MM`) or "all" for every month. */
 export async function getMonthlyStats(
   month: string | "all",
 ): Promise<MonthlyStats> {

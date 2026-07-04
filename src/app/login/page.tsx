@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
 
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -12,36 +13,36 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { FormInput } from "@/components/form/formInput";
 
 type Mode = "sign-in" | "sign-up";
+type LoginValues = { email: string; password: string };
 
 export default function LoginPage() {
   const router = useRouter();
   const [mode, setMode] = useState<Mode>("sign-in");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setLoading(true);
+  const {
+    control,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<LoginValues>({
+    defaultValues: { email: "", password: "" },
+  });
+
+  async function onSubmit(values: LoginValues) {
     setError(null);
     setInfo(null);
 
     const supabase = createClient();
 
     if (mode === "sign-in") {
-      const { error } = await supabase.auth.signInWithPassword({
-        email,
-        password,
-      });
+      const { error } = await supabase.auth.signInWithPassword(values);
       if (error) {
         setError(error.message);
-        setLoading(false);
         return;
       }
       router.replace("/");
@@ -49,17 +50,15 @@ export default function LoginPage() {
       return;
     }
 
-    const { data, error } = await supabase.auth.signUp({ email, password });
+    const { data, error } = await supabase.auth.signUp(values);
     if (error) {
       setError(error.message);
-      setLoading(false);
       return;
     }
     // When email confirmation is enabled, no session is returned yet.
     if (!data.session) {
       setInfo("ანგარიში შეიქმნა. დაადასტურეთ ელ. ფოსტა და შემდეგ შედით.");
       setMode("sign-in");
-      setLoading(false);
       return;
     }
     router.replace("/");
@@ -78,33 +77,55 @@ export default function LoginPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+          <form
+            onSubmit={handleSubmit(onSubmit)}
+            className="flex flex-col gap-4"
+            noValidate
+          >
             <div className="flex flex-col gap-2">
               <Label htmlFor="email">იმეილი</Label>
-              <Input
+              <FormInput
+                control={control}
+                name="email"
                 id="email"
                 type="email"
                 autoComplete="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
+                rules={{
+                  required: "შეავსეთ ელ. ფოსტა",
+                  pattern: {
+                    value: /^[^@\s]+@[^@\s]+\.[^@\s]+$/,
+                    message: "არასწორი ელ. ფოსტის ფორმატი",
+                  },
+                }}
               />
+              {errors.email ? (
+                <p className="text-destructive text-sm" role="alert">
+                  {errors.email.message}
+                </p>
+              ) : null}
             </div>
             <div className="flex flex-col gap-2">
               <Label htmlFor="password">პასვორდი</Label>
-              <Input
+              <FormInput
+                control={control}
+                name="password"
                 id="password"
                 type="password"
                 autoComplete={
                   mode === "sign-in" ? "current-password" : "new-password"
                 }
-                required
-                minLength={6}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
+                rules={{
+                  required: "შეიყვანეთ პაროლი",
+                  minLength: { value: 6, message: "მინიმუმ 6 სიმბოლო" },
+                }}
               />
+              {errors.password ? (
+                <p className="text-destructive text-sm" role="alert">
+                  {errors.password.message}
+                </p>
+              ) : null}
             </div>
 
             {error ? (
@@ -118,8 +139,8 @@ export default function LoginPage() {
               </p>
             ) : null}
 
-            <Button type="submit" disabled={loading} className="w-full">
-              {loading
+            <Button type="submit" disabled={isSubmitting} className="w-full">
+              {isSubmitting
                 ? "გთხოვთ დაელოდოთ…"
                 : mode === "sign-in"
                   ? "შესვლა"

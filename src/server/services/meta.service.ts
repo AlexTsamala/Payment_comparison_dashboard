@@ -3,7 +3,6 @@ import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import { listMonths } from "@/lib/utils/date";
 
-/** The list of `YYYY-MM` months that have transactions, ascending. */
 export async function getAvailableMonths(): Promise<string[]> {
   const supabase = await createClient();
 

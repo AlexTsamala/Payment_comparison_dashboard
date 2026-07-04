@@ -10,12 +10,10 @@ import type { TablesUpdate } from "@/lib/types/database.types";
 const EMBED =
   "*, matched_company:companies!bank_transactions_matched_company_id_fkey(id, name, tax_id)";
 
-// PostgREST `or()` treats commas/parentheses as syntax — strip them from search.
 function sanitizeSearch(term: string): string {
   return term.replace(/[,()*]/g, " ").trim();
 }
 
-/** List transactions (with matched company) applying status/month/search + sort. */
 export async function getTransactions(
   filters: TransactionFilters,
 ): Promise<TransactionWithCompany[]> {
@@ -75,7 +73,6 @@ function updatePatch(
   }
 }
 
-/** Manually assign a company, ignore, or reset a single transaction. */
 export async function updateTransaction(
   id: string,
   input: UpdateTransactionInput,

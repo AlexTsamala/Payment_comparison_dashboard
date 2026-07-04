@@ -4,7 +4,6 @@ import { createClient } from "@/lib/supabase/server";
 import { monthToDateString } from "@/lib/utils/date";
 import type { ReconciliationRow } from "@/lib/types/domain";
 
-/** Expected-vs-actual per company for the given month (`YYYY-MM`). */
 export async function getMonthlyReconciliation(
   month: string,
 ): Promise<ReconciliationRow[]> {
