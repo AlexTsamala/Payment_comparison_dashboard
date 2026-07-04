@@ -55,7 +55,7 @@ export default function LoginPage() {
       setError(error.message);
       return;
     }
-    // When email confirmation is enabled, no session is returned yet.
+
     if (!data.session) {
       setInfo("ანგარიში შეიქმნა. დაადასტურეთ ელ. ფოსტა და შემდეგ შედით.");
       setMode("sign-in");
@@ -149,9 +149,10 @@ export default function LoginPage() {
           </form>
 
           <div className="mt-4 text-center text-sm">
-            <button
+            <Button
               type="button"
-              className="text-muted-foreground hover:text-foreground underline underline-offset-4"
+              variant="link"
+              className="text-muted-foreground hover:text-foreground h-auto p-0 underline underline-offset-4"
               onClick={() => {
                 setMode(mode === "sign-in" ? "sign-up" : "sign-in");
                 setError(null);
@@ -161,7 +162,7 @@ export default function LoginPage() {
               {mode === "sign-in"
                 ? "არ გაქვთ ანგარიში? შექმენით"
                 : "უკვე გაქვთ ანგარიში? შედით"}
-            </button>
+            </Button>
           </div>
         </CardContent>
       </Card>
