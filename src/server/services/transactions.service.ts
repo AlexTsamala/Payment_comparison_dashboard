@@ -2,9 +2,12 @@ import "server-only";
 
 import { createClient } from "@/lib/supabase/server";
 import { monthRange } from "@/lib/utils/date";
-import type { TransactionFilters } from "@/lib/schemas/filters";
+import { PAGE_SIZE, type TransactionFilters } from "@/lib/schemas/filters";
 import type { UpdateTransactionInput } from "@/lib/schemas/mutations";
-import type { TransactionWithCompany } from "@/lib/types/domain";
+import type {
+  PaginatedTransactions,
+  TransactionWithCompany,
+} from "@/lib/types/domain";
 import type { TablesUpdate } from "@/lib/types/database.types";
 
 const EMBED =
@@ -16,9 +19,11 @@ function sanitizeSearch(term: string): string {
 
 export async function getTransactions(
   filters: TransactionFilters,
-): Promise<TransactionWithCompany[]> {
+): Promise<PaginatedTransactions> {
   const supabase = await createClient();
-  let query = supabase.from("bank_transactions").select(EMBED);
+  let query = supabase
+    .from("bank_transactions")
+    .select(EMBED, { count: "exact" });
 
   if (filters.status !== "all") {
     query = query.eq("status", filters.status);
@@ -36,13 +41,18 @@ export async function getTransactions(
     );
   }
 
+  const from = (filters.page - 1) * PAGE_SIZE;
+  const to = from + PAGE_SIZE - 1;
+
   query = query
     .order(filters.sortBy, { ascending: filters.sortDir === "asc" })
-    .order("doc_key", { ascending: true }); // stable tie-breaker
+    .order("doc_key", { ascending: true }) // stable tie-breaker
+    .range(from, to);
 
-  const { data, error } = await query.returns<TransactionWithCompany[]>();
+  const { data, error, count } =
+    await query.returns<TransactionWithCompany[]>();
   if (error) throw new Error(`Failed to load transactions: ${error.message}`);
-  return data ?? [];
+  return { rows: data ?? [], total: count ?? 0 };
 }
 
 function updatePatch(

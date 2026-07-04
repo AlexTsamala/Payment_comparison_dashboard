@@ -16,6 +16,12 @@ export type TransactionWithCompany = BankTransaction & {
   matched_company: MatchedCompany | null;
 };
 
+/** A page of transactions plus the total row count (for pagination). */
+export type PaginatedTransactions = {
+  rows: TransactionWithCompany[];
+  total: number;
+};
+
 /** One row returned by the `get_monthly_stats` RPC. */
 export type MonthlyStats =
   Database["public"]["Functions"]["get_monthly_stats"]["Returns"][number];

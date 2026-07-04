@@ -30,6 +30,7 @@ export function Dashboard() {
   const [search, setSearch] = useState("");
   const [sortBy, setSortBy] = useState<SortField>("entry_date");
   const [sortDir, setSortDir] = useState<"asc" | "desc">("desc");
+  const [page, setPage] = useState(1);
 
   const filters: TransactionFilters = useMemo(
     () => ({
@@ -38,11 +39,29 @@ export function Dashboard() {
       search: search.trim() || undefined,
       sortBy,
       sortDir,
+      page,
     }),
-    [status, activeMonth, search, sortBy, sortDir],
+    [status, activeMonth, search, sortBy, sortDir, page],
   );
 
+  // Any filter/sort/month change resets pagination to the first page.
+  function changeMonth(next: string) {
+    setSelected(next);
+    setPage(1);
+  }
+
+  function changeStatus(next: TransactionStatusFilter) {
+    setStatus(next);
+    setPage(1);
+  }
+
+  function changeSearch(next: string) {
+    setSearch(next);
+    setPage(1);
+  }
+
   function toggleSort(field: SortField) {
+    setPage(1);
     if (field === sortBy) {
       setSortDir((d) => (d === "asc" ? "desc" : "asc"));
     } else {
@@ -57,7 +76,7 @@ export function Dashboard() {
         <MonthSelector
           value={activeMonth}
           months={months ?? []}
-          onChange={setSelected}
+          onChange={changeMonth}
           loading={monthsLoading}
         />
         <RunMatchingButton />
@@ -93,12 +112,16 @@ export function Dashboard() {
           <h2 className="text-base font-semibold">ტრანზაქციები</h2>
           <FilterBar
             status={status}
-            onStatusChange={setStatus}
+            onStatusChange={changeStatus}
             search={search}
-            onSearchChange={setSearch}
+            onSearchChange={changeSearch}
           />
         </div>
-        <TransactionsTable filters={filters} onToggleSort={toggleSort} />
+        <TransactionsTable
+          filters={filters}
+          onToggleSort={toggleSort}
+          onPageChange={setPage}
+        />
       </section>
     </div>
   );

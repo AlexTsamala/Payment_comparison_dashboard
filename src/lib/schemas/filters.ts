@@ -24,13 +24,17 @@ export const sortBySchema = z
   .catch("entry_date");
 export const sortDirSchema = z.enum(["asc", "desc"]).catch("desc");
 
-/** Full filter/sort/search state for the transactions list. */
+/** Rows per page for the transactions table. */
+export const PAGE_SIZE = 15;
+
+/** Full filter/sort/search/pagination state for the transactions list. */
 export const transactionFiltersSchema = z.object({
   status: transactionStatusFilterSchema.catch("all"),
   month: monthFilterSchema,
   search: z.string().trim().max(200).optional(),
   sortBy: sortBySchema,
   sortDir: sortDirSchema,
+  page: z.coerce.number().int().min(1).catch(1),
 });
 export type TransactionFilters = z.infer<typeof transactionFiltersSchema>;
 

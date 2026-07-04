@@ -6,11 +6,12 @@ import { queryKeys } from "@/lib/query/keys";
 import type { UpdateTransactionInput } from "@/lib/schemas/mutations";
 import type {
   MatchedCompany,
+  PaginatedTransactions,
   TransactionWithCompany,
 } from "@/lib/types/domain";
 
 type Vars = { id: string; input: UpdateTransactionInput };
-type Snapshot = [readonly unknown[], TransactionWithCompany[] | undefined][];
+type Snapshot = [readonly unknown[], PaginatedTransactions | undefined][];
 
 const TX_PREFIX = [...queryKeys.all, "transactions"] as const;
 
@@ -28,7 +29,7 @@ export function useUpdateTransaction() {
 
     onMutate: async ({ id, input }): Promise<{ snapshots: Snapshot }> => {
       await queryClient.cancelQueries({ queryKey: TX_PREFIX });
-      const snapshots = queryClient.getQueriesData<TransactionWithCompany[]>({
+      const snapshots = queryClient.getQueriesData<PaginatedTransactions>({
         queryKey: TX_PREFIX,
       });
       const companies = queryClient.getQueryData<MatchedCompany[]>(
@@ -59,15 +60,20 @@ export function useUpdateTransaction() {
         };
       };
 
-      for (const [key, list] of snapshots) {
-        if (list) queryClient.setQueryData(key, list.map(patch));
+      for (const [key, page] of snapshots) {
+        if (page) {
+          queryClient.setQueryData(key, {
+            ...page,
+            rows: page.rows.map(patch),
+          });
+        }
       }
       return { snapshots };
     },
 
     onError: (error, _vars, context) => {
-      context?.snapshots.forEach(([key, list]) =>
-        queryClient.setQueryData(key, list),
+      context?.snapshots.forEach(([key, page]) =>
+        queryClient.setQueryData(key, page),
       );
       toast.error(
         error instanceof Error ? error.message : "განახლება ვერ მოხერხდა.",
