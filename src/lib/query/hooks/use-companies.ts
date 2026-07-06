@@ -8,6 +8,6 @@ export function useCompanies() {
   return useQuery({
     queryKey: queryKeys.companies(),
     queryFn: () => fetchJson<MatchedCompany[]>("/api/companies"),
-    staleTime: Infinity, // company list rarely changes within a session
+    staleTime: Infinity, 
   });
 }

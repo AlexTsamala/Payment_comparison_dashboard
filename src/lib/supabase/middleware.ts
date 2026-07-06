@@ -35,7 +35,6 @@ export async function updateSession(request: NextRequest) {
     },
   });
 
-  // IMPORTANT: getUser() must be called to refresh the session token.
   const {
     data: { user },
   } = await supabase.auth.getUser();

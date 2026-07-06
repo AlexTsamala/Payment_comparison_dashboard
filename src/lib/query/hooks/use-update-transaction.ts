@@ -15,7 +15,7 @@ type Snapshot = [readonly unknown[], PaginatedTransactions | undefined][];
 
 const TX_PREFIX = [...queryKeys.all, "transactions"] as const;
 
-/** Assign/ignore/unmatch a transaction with an optimistic list update. */
+
 export function useUpdateTransaction() {
   const queryClient = useQueryClient();
 

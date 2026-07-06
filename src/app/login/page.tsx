@@ -72,7 +72,7 @@ export default function LoginPage() {
           <CardTitle>გადახდების შედარება</CardTitle>
           <CardDescription>
             {mode === "sign-in"
-              ? "შედით სისტემაში დაფაზე წვდომისთვის."
+              ? "შედით სისტემაში დეშბორდზე წვდომის მისაღებად."
               : "დასაწყებად შექმენით ანგარიში."}
           </CardDescription>
         </CardHeader>

@@ -13,7 +13,6 @@ export function badRequest(message: string, details?: unknown): NextResponse {
   return NextResponse.json({ error: message, details }, { status: 400 });
 }
 
-/** Maps thrown errors to a JSON response (Zod -> 400, everything else -> 500). */
 export function handleError(error: unknown): NextResponse {
   if (error instanceof ZodError) {
     return badRequest("Invalid parameters", error.flatten());

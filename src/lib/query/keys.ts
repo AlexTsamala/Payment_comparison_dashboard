@@ -1,7 +1,6 @@
 import type { TransactionFilters } from "@/lib/schemas/filters";
 
-/** Centralized query-key factory. All keys share the "reconciliation" root so
- *  a single invalidation can refresh every derived view after a mutation. */
+
 export const queryKeys = {
   all: ["reconciliation"] as const,
   transactions: (filters: TransactionFilters) =>

@@ -24,8 +24,7 @@ export async function createClient() {
             cookieStore.set(name, value, options);
           }
         } catch {
-          // `setAll` was called from a Server Component, where writing cookies
-          // is not allowed. Safe to ignore when middleware refreshes sessions.
+          console.warn("Error during creating server client")
         }
       },
     },

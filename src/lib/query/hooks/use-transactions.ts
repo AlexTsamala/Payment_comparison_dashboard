@@ -24,6 +24,6 @@ export function useTransactions(filters: TransactionFilters) {
       fetchJson<PaginatedTransactions>(
         `/api/transactions?${toSearchParams(filters)}`,
       ),
-    placeholderData: keepPreviousData, // avoid flicker when changing pages
+    placeholderData: keepPreviousData,
   });
 }

@@ -4,7 +4,7 @@ import { fetchJson } from "@/lib/query/api";
 import { queryKeys } from "@/lib/query/keys";
 import type { CompanySuggestion } from "@/lib/types/domain";
 
-/** Fuzzy company suggestions for a query string (e.g. a sender name). */
+
 export function useCompanySuggestions(query: string, enabled: boolean) {
   const trimmed = query.trim();
   return useQuery({
