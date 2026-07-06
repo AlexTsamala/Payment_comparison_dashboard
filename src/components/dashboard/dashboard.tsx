@@ -8,6 +8,7 @@ import { StatsCards } from "@/components/dashboard/stats-cards";
 import { FilterBar } from "@/components/dashboard/filter-bar";
 import { TransactionsTable } from "@/components/dashboard/transactions-table";
 import { ReconciliationTable } from "@/components/dashboard/reconciliation-table";
+import { ExpectedVsActualChart } from "@/components/dashboard/expected-vs-actual-chart";
 import { RunMatchingButton } from "@/components/dashboard/run-matching-button";
 import { ExportCsvButton } from "@/components/dashboard/export-csv-button";
 import { formatMonthLabel } from "@/lib/utils/date";
@@ -102,6 +103,7 @@ export function Dashboard() {
               {formatMonthLabel(activeMonth)} — მოსალოდნელი თანხები ასახავს თვის
               განმავლობაში აქტიურ კონტრაქტებს.
             </p>
+            <ExpectedVsActualChart month={activeMonth} />
             <ReconciliationTable month={activeMonth} />
           </>
         )}
